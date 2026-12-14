@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Sites de verdade para empresas de verdade. Design autoral, estratégia comercial e engenharia digital de alto padrão.">
+  <title>ProAgncy — Sites de verdade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="header" id="siteHeader">
+    <div class="header-in">
+      <a class="logo" href="#inicio" aria-label="ProAgncy — Início">
+        <img src="proagncy-logo.png" alt="ProAgncy">
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#projetos"><span>01</span>PROJETOS</a>
+        <a href="#solucoes"><span>02</span>SOLUÇÕES</a>
+        <a href="#diferenciais"><span>03</span>DIFERENCIAIS</a>
+        <a href="#sobre"><span>04</span>SOBRE NÓS</a>
+      </nav>
+      <a class="header-cta" href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener">
+        <span>CONTATO</span>
+        <i aria-hidden="true">↗</i>
+      </a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><i id="pageProgress"></i></div>
+  </header>
+
+  <nav class="drawer" id="drawer" aria-label="Menu móvel">
+    <div class="drawer-top">
+      <span class="drawer-label">// NAVEGAÇÃO</span>
+      <button id="closeDrawer" aria-label="Fechar menu">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#projetos"><span>01</span>PROJETOS</a>
+      <a href="#solucoes"><span>02</span>SOLUÇÕES</a>
+      <a href="#diferenciais"><span>03</span>DIFERENCIAIS</a>
+      <a href="#sobre"><span>04</span>SOBRE NÓS</a>
+      <a href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener"><span>05</span>CONTATO</a>
+    </div>
+    <p class="drawer-foot">Sites de verdade para empresas de verdade.</p>
+  </nav>
+
+  <div class="promo">
+    <a class="promo-in" href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener">
+      <span class="promo-dot" aria-hidden="true"></span>
+      <span>Seu novo site começa aqui.</span>
+      <span class="promo-cta">Inicie seu projeto →</span>
+    </a>
+  </div>
+
+  <main>
+    <!-- 01. HERO CINEMÁTICO -->
+    <section class="hero" id="inicio" aria-label="Destaques ProAgncy">
+      <div class="slides" id="slides"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="h-nav">
+        <div class="lines" id="lines" role="tablist" aria-label="Selecionar slide"></div>
+        <button class="hero-play" id="hPlay" aria-label="Pausar slides" title="Pausar / reproduzir">Ⅱ</button>
+      </div>
+    </section>
+
+    <!-- 02. CONTRASTE EDITORIAL — BENEFÍCIOS -->
+    <section class="explore" id="diferenciais">
+      <div class="section-inner">
+        <div class="explore-head">
+          <div class="explore-title-col">
+            <p class="eyebrow left">// PRESENÇA DIGITAL COM PROPÓSITO</p>
+            <h2 class="sec-title dark left">SUA EMPRESA<br>MERECE MAIS.</h2>
+          </div>
+          <div class="explore-copy-col">
+            <h3>Seu negócio não foi construído da noite para o dia. Seu site também não deveria ser tratado de qualquer jeito.</h3>
+            <p>Você investiu tempo, dinheiro e conhecimento para construir sua empresa. Sua presença digital precisa refletir tudo isso — e não ser apenas mais um template perdido na internet.</p>
+            <a class="ai-btn" href="#projetos">
+              <span>Conheça a diferença</span>
+              <i aria-hidden="true">→</i>
+            </a>
+          </div>
+        </div>
+
+        <div class="car-wrap reveal">
+          <button class="c-arrow l" id="pL" aria-label="Benefícios anteriores">←</button>
+          <div class="car-view">
+            <div class="car-track" id="pTrack"></div>
+          </div>
+          <button class="c-arrow r" id="pR" aria-label="Próximos benefícios">→</button>
+        </div>
+        <div class="dots" id="pDots"></div>
+      </div>
+    </section>
+
+    <div class="cosmic">
+      <!-- 03. JORNADA HORIZONTAL FIXADA — O PADRÃO É OUTRO -->
+      <section class="hscroll-section" id="projetos" aria-label="Diferenciais e Projetos">
+        <div class="hscroll-sticky" id="hsSticky">
+          <div class="hscroll-ambient" id="hsAmbient" aria-hidden="true"></div>
+
+          <div class="hscroll-header">
+            <div class="hscroll-titles">
+              <p class="eyebrow left">// DIFERENCIAIS E PROJETOS</p>
+              <h2 class="sec-title left">O PADRÃO É OUTRO.</h2>
+            </div>
+
+            <div class="hscroll-hud">
+              <div class="hscroll-meta">
+                <span class="hscroll-label">CAPÍTULO</span>
+                <div class="hscroll-counter">
+                  <strong id="hsCurr">01</strong>
+                  <span>/ 05</span>
+                </div>
+              </div>
+              <div class="hscroll-nav-btns">
+                <button class="hs-btn" id="hsPrev" aria-label="Card anterior">←</button>
+                <button class="hs-btn" id="hsNext" aria-label="Próximo card">→</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hscroll-viewport" id="hsViewport">
+            <div class="hscroll-track" id="artGrid"></div>
+          </div>
+
+          <div class="hscroll-footer">
+            <div class="hscroll-progress-wrap">
+              <div class="hscroll-progress-bar" aria-hidden="true">
+                <i id="hsBar"></i>
+              </div>
+              <div class="hscroll-chapters" id="hsChapters" role="tablist" aria-label="Capítulos dos diferenciais"></div>
+            </div>
+
+            <div class="hscroll-hint" id="hsHint">
+              <span class="hint-text">ROLE PARA AVANÇAR</span>
+              <span class="hint-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. TRABALHOS REAIS — CASES -->
+      <section class="cases" id="cases">
+        <div class="section-inner">
+          <div class="cases-head reveal">
+            <p class="eyebrow">// TRABALHOS REAIS</p>
+            <h2 class="sec-title">PROJETOS QUE VOCÊ PODE CONHECER.</h2>
+          </div>
+          <div class="case-grid" id="caseGrid"></div>
+        </div>
+      </section>
+
+      <!-- 05. SOLUÇÕES -->
+      <section class="campaigns" id="solucoes">
+        <div class="section-inner">
+          <div class="section-head-center reveal">
+            <p class="eyebrow">// SOLUÇÕES</p>
+            <h2 class="sec-title">O PRÓXIMO NÍVEL DA SUA EMPRESA.</h2>
+          </div>
+          <div class="sol-grid" id="campGrid"></div>
+          <div class="dots mob" id="cDots"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 06. MANIFESTO DE MARCA -->
+    <section class="story" id="sobre">
+      <div class="story-bg" aria-hidden="true">
+        <div class="story-glow"></div>
+        <div class="story-grid"></div>
+      </div>
+      <div class="section-inner story-inner">
+        <div class="story-txt reveal">
+          <p class="eyebrow left">// SEJA MAIS. SEJA PRO.</p>
+          <h2>PARA QUEM NÃO SE CONTENTA COM O BÁSICO.</h2>
+          <p>Construir uma empresa de verdade exige dedicação, investimento e coragem. Acreditamos que sua presença digital precisa estar à altura de tudo isso. Por isso, desenvolvemos experiências digitais com personalidade, propósito e qualidade.</p>
+          <div class="story-actions">
+            <a class="btn" href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener">
+              <span>Comece seu projeto</span>
+              <i aria-hidden="true">→</i>
+            </a>
+            <span class="story-note">Atendimento direto com quem projeta e constrói.</span>
+          </div>
+        </div>
+        <div class="story-mark" id="storyMark" aria-hidden="true">PRO.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 07. FOOTER / CONTATO -->
+  <footer class="footer" id="contato">
+    <div class="f-in">
+      <div class="news reveal">
+        <div class="news-copy">
+          <p class="eyebrow left">// VAMOS CONVERSAR</p>
+          <h2>VAMOS CONSTRUIR ALGO À ALTURA DA SUA EMPRESA?</h2>
+          <p>Conte um pouco sobre seu negócio. Vamos conversar sobre o que podemos construir juntos.</p>
+        </div>
+        <a class="btn btn-lg" href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener">
+          <span>Fale com a ProAgncy</span>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </div>
+
+      <div class="sitemap">
+        <div class="f-links">
+          <a href="#projetos">PROJETOS</a>
+          <a href="#solucoes">SOLUÇÕES</a>
+          <a href="#diferenciais">DIFERENCIAIS</a>
+          <a href="#sobre">SOBRE NÓS</a>
+          <a href="https://wa.me/5544988684100?text=Eu%20quero%20meu%20site%20com%20a%20Pro%20Agncy!" target="_blank" rel="noopener">CONTATO</a>
+        </div>
+        <a class="back-top" href="#inicio">VOLTAR AO TOPO ↑</a>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="legal">
+        <span>© 2026 ProAgncy. Todos os direitos reservados.</span>
+        <span>Sites de verdade para empresas de verdade.</span>
+      </div>
+    </div>
+
+    <div class="f-emblem" aria-hidden="true">
+      <img src="proagncy-logo.png" alt="">
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
