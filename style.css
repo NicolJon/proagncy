@@ -932,10 +932,11 @@ img {
 .dots button,
 .dots i {
   width: 22px;
-  height: 3px;
-  background: rgba(11, 11, 11, 0.2);
+  height: 4px;
+  background: rgba(11, 11, 11, 0.22);
   border: 0;
   padding: 0;
+  cursor: pointer;
   transition: background 0.3s ease, width 0.3s ease;
 }
 
@@ -968,12 +969,13 @@ img {
   position: sticky;
   top: var(--header-h);
   height: calc(100vh - var(--header-h));
-  min-height: 580px;
+  height: calc(100svh - var(--header-h));
+  min-height: 520px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(24px, 3.2vh, 42px) 0 clamp(22px, 3vh, 36px);
+  padding: clamp(20px, 3vh, 40px) 0 clamp(18px, 2.8vh, 34px);
 }
 
 .hscroll-ambient {
@@ -1963,11 +1965,35 @@ img {
 @media (max-width: 1120px) {
   .explore-head {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  /* Native smooth touch carousel for benefits on tablet & mobile */
+  .car-view {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .car-view::-webkit-scrollbar {
+    display: none;
+  }
+
+  .car-track {
+    transform: none !important;
+    gap: 14px;
+    padding: 4px 0 8px;
   }
 
   .p-card {
-    flex: 0 0 33.333%;
+    flex: 0 0 42%;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  .c-arrow.show {
+    display: none;
   }
 
   .sol-grid {
@@ -1991,8 +2017,8 @@ img {
 
   .hero {
     aspect-ratio: auto;
-    height: 560px;
-    min-height: 0;
+    height: min(520px, 74svh);
+    min-height: 440px;
   }
 
   .section-head-split {
@@ -2001,52 +2027,104 @@ img {
     gap: 16px;
   }
 
-  /* Graceful native touch horizontal scroll on mobile/tablet */
-  .hscroll-section {
-    height: auto !important;
+  /* Pinned vertical-to-horizontal scroll tailored for mobile viewports */
+  .hscroll-sticky {
+    min-height: 480px;
+    padding: 20px 0 18px;
   }
 
-  .hscroll-sticky {
-    position: relative;
-    top: 0;
-    height: auto;
-    min-height: 0;
-    padding: 76px 0 64px;
-    gap: 28px;
+  .hscroll-header {
+    padding: 0 5%;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hscroll-header .sec-title {
+    font-size: clamp(23px, 6.2vw, 34px);
   }
 
   .hscroll-hud {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .hscroll-label {
     display: none;
   }
 
-  .hscroll-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .hscroll-counter {
+    font-size: 12px;
   }
 
-  .hscroll-viewport::-webkit-scrollbar {
-    display: none;
+  .hscroll-counter strong {
+    font-size: 18px;
+  }
+
+  .hs-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
   }
 
   .hscroll-track {
-    transform: none !important;
+    gap: 16px;
     padding: 0 5vw;
   }
 
   .h-card {
-    flex: 0 0 min(82vw, 440px);
-    scroll-snap-align: center;
+    flex: 0 0 min(84vw, 380px);
+  }
+
+  .h-card-media {
+    height: clamp(150px, 24svh, 210px);
+  }
+
+  .h-card-num {
+    font-size: 62px;
+    right: 16px;
+    bottom: 6px;
+  }
+
+  .h-card-body {
+    padding: 16px 18px 20px;
+    gap: 8px;
+  }
+
+  .h-card h3 {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
+
+  .h-card p {
+    font-size: 13.5px;
+    line-height: 1.5;
   }
 
   .h-endcap {
-    flex: 0 0 min(78vw, 340px);
-    scroll-snap-align: center;
+    flex: 0 0 min(80vw, 340px);
+    padding: 24px 22px;
+  }
+
+  .h-endcap h3 {
+    font-size: 24px;
+  }
+
+  .h-endcap p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hscroll-footer {
+    padding: 0 5%;
+    gap: 14px;
   }
 
   .hscroll-chapters {
     display: none;
+  }
+
+  .hscroll-hint {
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
 
   .case-grid {
@@ -2058,7 +2136,9 @@ img {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding-bottom: 4px;
   }
 
   .sol-grid::-webkit-scrollbar {
@@ -2066,8 +2146,12 @@ img {
   }
 
   .sol-card {
-    flex: 0 0 min(82vw, 400px);
+    flex: 0 0 min(82vw, 380px);
     scroll-snap-align: start;
+  }
+
+  .sol-media {
+    aspect-ratio: 16 / 9;
   }
 
   .mob {
@@ -2096,7 +2180,7 @@ img {
   }
 
   .slide .txt {
-    padding: 0 6% 64px;
+    padding: 0 6% 56px;
   }
 
   .slide-inner-txt {
@@ -2104,45 +2188,72 @@ img {
   }
 
   .slide h1 {
-    font-size: clamp(34px, 9.6vw, 52px);
+    font-size: clamp(30px, 8.6vw, 44px);
+  }
+
+  .slide p {
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .h-nav {
-    bottom: 20px;
+    bottom: 18px;
   }
 
   .line {
-    width: 32px;
+    width: 30px;
   }
 
   .explore,
   .cases,
   .campaigns {
-    padding: 72px 6%;
+    padding: 52px 5%;
+  }
+
+  .explore .sec-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .explore-copy-col h3 {
+    font-size: 19px;
+  }
+
+  .explore-copy-col p {
+    font-size: 15px;
+  }
+
+  .explore .ai-btn {
+    padding: 12px 22px;
+    font-size: 13.5px;
   }
 
   .p-card {
-    flex: 0 0 78%;
-  }
-
-  .c-arrow.show {
-    display: none;
-  }
-
-  .h-card-media {
-    height: 210px;
+    flex: 0 0 80%;
   }
 
   .case-card {
-    min-height: 270px;
+    min-height: 245px;
+    padding: 20px;
+  }
+
+  .case-name-wrap strong {
+    font-size: 26px;
+  }
+
+  .case-arrow {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 15px;
   }
 
   .story {
-    padding: 80px 6%;
+    min-height: 0;
+    padding: 64px 5%;
   }
 
   .footer {
-    padding: 76px 6% 130px;
+    padding: 64px 5% 120px;
   }
 
   .btn-lg {

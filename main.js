@@ -243,6 +243,23 @@
 
   lineEls.forEach(el => el.addEventListener('click', () => goSlide(+el.dataset.i)));
 
+  // Touch swipe support for Hero slides on mobile
+  let heroTouchX = 0;
+  let heroTouchY = 0;
+  heroEl.addEventListener('touchstart', e => {
+    if (!e.touches.length) return;
+    heroTouchX = e.touches[0].clientX;
+    heroTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  heroEl.addEventListener('touchend', e => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - heroTouchX;
+    const dy = e.changedTouches[0].clientY - heroTouchY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      goSlide(dx < 0 ? curSlide + 1 : curSlide - 1);
+    }
+  }, { passive: true });
+
   const playBtn = $('#hPlay');
   if (!playing) {
     heroEl.classList.add('paused');
@@ -280,8 +297,9 @@
   });
 
   /* =========================================================
-     02. BENEFITS STRIP / CAROUSEL
+     02. BENEFITS STRIP / TOUCH CAROUSEL
      ========================================================= */
+  const pView = $('.car-view');
   const pTrack = $('#pTrack');
   const pDots = $('#pDots');
   const pL = $('#pL');
@@ -302,39 +320,48 @@
     </div>
   `).join('');
 
-  let pPage = 0;
-  const perView = () => (window.innerWidth <= 600 ? 1 : window.innerWidth <= 1120 ? 3 : 5);
-  const totalPages = () => Math.ceil(benefits.length / perView());
+  const pCards = $$('.p-card', pTrack);
 
-  function pGo(n) {
-    const pages = totalPages();
-    const pv = perView();
-    pPage = ((n % pages) + pages) % pages;
+  function syncBenefitsUI() {
+    const isTouchCarousel = window.innerWidth <= 1120;
+    pL.classList.remove('show');
+    pR.classList.remove('show');
 
-    const showNav = pages > 1;
-    pL.classList.toggle('show', showNav);
-    pR.classList.toggle('show', showNav);
-
-    if (!showNav) {
+    if (!isTouchCarousel) {
       pTrack.style.transform = 'translateX(0)';
       pDots.innerHTML = '';
       return;
     }
 
-    const stepPct = window.innerWidth <= 600 ? 78 : 100 / pv;
-    const maxOffset = Math.max(0, benefits.length - pv);
-    const off = Math.min(pPage * pv, maxOffset);
-    pTrack.style.transform = `translateX(-${off * stepPct}%)`;
-
-    pDots.innerHTML = Array.from({ length: pages }, (_, i) => `
-      <button class="${i === pPage ? 'on' : ''}" aria-label="Página ${i + 1}" data-i="${i}"></button>
+    pDots.innerHTML = benefits.map((_, i) => `
+      <button class="${i === 0 ? 'on' : ''}" aria-label="Benefício ${i + 1}" data-i="${i}"></button>
     `).join('');
-    $$('button', pDots).forEach(btn => btn.addEventListener('click', () => pGo(+btn.dataset.i)));
+
+    $$('button', pDots).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = pCards[+btn.dataset.i];
+        if (card && pView) {
+          pView.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+        }
+      });
+    });
+    updateBenefitActiveDot();
   }
 
-  pL.addEventListener('click', () => pGo(pPage - 1));
-  pR.addEventListener('click', () => pGo(pPage + 1));
-  pGo(0);
+  function updateBenefitActiveDot() {
+    if (!pView || !pCards.length || window.innerWidth > 1120) return;
+    const step = (pCards[0].offsetWidth || 260) + 14;
+    const maxScroll = Math.max(1, pView.scrollWidth - pView.clientWidth);
+    const idx = pView.scrollLeft >= maxScroll - 8
+      ? pCards.length - 1
+      : clamp(Math.round(pView.scrollLeft / step), 0, pCards.length - 1);
+    $$('button', pDots).forEach((b, k) => b.classList.toggle('on', k === idx));
+  }
+
+  if (pView) {
+    pView.addEventListener('scroll', updateBenefitActiveDot, { passive: true });
+  }
+  syncBenefitsUI();
 
   /* =========================================================
      03. PINNED HORIZONTAL SCROLL JOURNEY — O PADRÃO É OUTRO
@@ -389,30 +416,33 @@
   const hImgs = $$('.h-card-media img', hsTrack);
   const chapBtns = $$('.hs-chap', hsChapters);
 
-  let isDesktopHScroll = false;
+  let isPinnedHScroll = false;
   let maxShift = 0;
   let travelDist = 0;
   let targetP = 0;
   let smoothP = 0;
   let activeCardIdx = 0;
   let rafId = null;
+  let lastMeasuredW = 0;
 
   function measureHScroll() {
-    isDesktopHScroll = window.innerWidth > 900 && !reducedMotion;
-    if (!isDesktopHScroll) {
+    isPinnedHScroll = !reducedMotion;
+    if (!isPinnedHScroll) {
       hsSection.style.height = '';
       hsTrack.style.transform = '';
-      hImgs.forEach(img => { img.style.transform = 'scale(1.06)'; });
+      hImgs.forEach(img => { img.style.transform = 'scale(1.04)'; });
       return;
     }
 
-    const headerH = siteHeader ? siteHeader.offsetHeight : 72;
+    const isMobile = window.innerWidth <= 900;
+    const headerH = siteHeader ? siteHeader.offsetHeight : (isMobile ? 52 : 58);
     const stickyH = hsSticky.offsetHeight || (window.innerHeight - headerH);
     const viewportW = hsViewport.clientWidth;
-    // Scroll width minus viewport width gives exact pixel travel so endcap aligns cleanly at right padding
     maxShift = Math.max(0, hsTrack.scrollWidth - viewportW);
-    travelDist = Math.round(maxShift * 1.08);
+    const feelFactor = isMobile ? 0.92 : 1.08;
+    travelDist = Math.round(maxShift * feelFactor);
     hsSection.style.height = `${stickyH + travelDist}px`;
+    lastMeasuredW = window.innerWidth;
 
     computeTargetProgress();
     smoothP = targetP;
@@ -420,11 +450,11 @@
   }
 
   function computeTargetProgress() {
-    if (!isDesktopHScroll || travelDist <= 0) {
+    if (!isPinnedHScroll || travelDist <= 0) {
       targetP = 0;
       return;
     }
-    const headerH = siteHeader ? siteHeader.offsetHeight : 72;
+    const headerH = siteHeader ? siteHeader.offsetHeight : 58;
     const rect = hsSection.getBoundingClientRect();
     targetP = clamp((headerH - rect.top) / travelDist, 0, 1);
   }
@@ -463,25 +493,27 @@
 
     // Subtle per-card horizontal image parallax
     const vw = window.innerWidth || 1280;
+    const parallaxAmt = vw <= 900 ? 12 : 24;
     hCards.forEach((card, i) => {
       const img = hImgs[i];
       if (!img) return;
       const r = card.getBoundingClientRect();
       const centerRatio = clamp(((r.left + r.width * 0.5) / vw) - 0.5, -1, 1);
-      img.style.transform = `scale(1.13) translate3d(${(-centerRatio * 24).toFixed(1)}px, 0, 0)`;
+      img.style.transform = `scale(1.12) translate3d(${(-centerRatio * parallaxAmt).toFixed(1)}px, 0, 0)`;
     });
 
     updateChapterUI(p);
   }
 
   function tickHScroll() {
-    if (!isDesktopHScroll) {
+    if (!isPinnedHScroll) {
       rafId = null;
       return;
     }
     const diff = targetP - smoothP;
-    if (Math.abs(diff) > 0.0004) {
-      smoothP += diff * 0.16;
+    const lerp = window.innerWidth <= 900 ? 0.32 : 0.16;
+    if (Math.abs(diff) > 0.0005) {
+      smoothP += diff * lerp;
       renderHScroll(smoothP);
       rafId = requestAnimationFrame(tickHScroll);
     } else {
@@ -493,19 +525,19 @@
 
   function scheduleHScroll() {
     computeTargetProgress();
-    if (!rafId && isDesktopHScroll) {
+    if (!rafId && isPinnedHScroll) {
       rafId = requestAnimationFrame(tickHScroll);
     }
   }
 
   function scrollToHCard(idx) {
     const targetIdx = clamp(idx, 0, differences.length - 1);
-    if (!isDesktopHScroll) {
+    if (!isPinnedHScroll) {
       const card = hCards[targetIdx];
       if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       return;
     }
-    const headerH = siteHeader ? siteHeader.offsetHeight : 72;
+    const headerH = siteHeader ? siteHeader.offsetHeight : 58;
     const sectionTopDoc = hsSection.getBoundingClientRect().top + window.scrollY;
     const stepP = targetIdx / differences.length + (targetIdx === differences.length - 1 ? 0.08 : 0.02);
     const destY = sectionTopDoc - headerH + clamp(stepP, 0, 0.96) * travelDist;
@@ -516,13 +548,21 @@
   hsPrev.addEventListener('click', () => scrollToHCard(activeCardIdx - 1));
   hsNext.addEventListener('click', () => scrollToHCard(activeCardIdx + 1));
 
-  // Mobile native horizontal scroll sync
-  hsViewport.addEventListener('scroll', () => {
-    if (isDesktopHScroll) return;
-    const maxS = Math.max(1, hsViewport.scrollWidth - hsViewport.clientWidth);
-    const p = clamp(hsViewport.scrollLeft / maxS, 0, 1);
-    if (hsBar) hsBar.style.width = `${(p * 100).toFixed(1)}%`;
-    updateChapterUI(p);
+  // Allow direct horizontal finger swipe inside #projetos on touch devices too
+  let hsTouchX = 0;
+  let hsTouchY = 0;
+  hsViewport.addEventListener('touchstart', e => {
+    if (!e.touches.length) return;
+    hsTouchX = e.touches[0].clientX;
+    hsTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  hsViewport.addEventListener('touchend', e => {
+    if (!e.changedTouches.length || !isPinnedHScroll) return;
+    const dx = e.changedTouches[0].clientX - hsTouchX;
+    const dy = e.changedTouches[0].clientY - hsTouchY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      scrollToHCard(dx < 0 ? activeCardIdx + 1 : activeCardIdx - 1);
+    }
   }, { passive: true });
 
   /* =========================================================
@@ -581,14 +621,24 @@
     </article>
   `).join('');
 
-  // Mobile dots for solutions strip
+  // Mobile dots for solutions strip (clickable + scroll-synced)
   const cDots = $('#cDots');
   const solItems = $$('.sol-card', campGrid);
-  cDots.innerHTML = solItems.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+  cDots.innerHTML = solItems.map((_, i) => `<button class="${i ? '' : 'on'}" aria-label="Solução ${i + 1}" data-i="${i}"></button>`).join('');
+  $$('button', cDots).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = solItems[+btn.dataset.i];
+      if (item) campGrid.scrollTo({ left: item.offsetLeft, behavior: 'smooth' });
+    });
+  });
   campGrid.addEventListener('scroll', () => {
     if (!solItems.length) return;
-    const idx = clamp(Math.round(campGrid.scrollLeft / (solItems[0].offsetWidth + 16)), 0, solItems.length - 1);
-    $$('i', cDots).forEach((d, k) => d.classList.toggle('on', k === idx));
+    const step = (solItems[0].offsetWidth || 300) + 14;
+    const maxS = Math.max(1, campGrid.scrollWidth - campGrid.clientWidth);
+    const idx = campGrid.scrollLeft >= maxS - 8
+      ? solItems.length - 1
+      : clamp(Math.round(campGrid.scrollLeft / step), 0, solItems.length - 1);
+    $$('button', cDots).forEach((d, k) => d.classList.toggle('on', k === idx));
   }, { passive: true });
 
   /* =========================================================
@@ -624,14 +674,21 @@
   window.addEventListener('resize', () => {
     clearTimeout(resizeT);
     resizeT = setTimeout(() => {
-      pGo(0);
-      measureHScroll();
-      onGlobalScroll();
-    }, 90);
+      // Ignore mobile browser URL bar vertical-only resize jitter during scroll
+      if (Math.abs(window.innerWidth - lastMeasuredW) > 10) {
+        syncBenefitsUI();
+        measureHScroll();
+        onGlobalScroll();
+      }
+    }, 100);
   });
 
   if (typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(() => measureHScroll());
+    const ro = new ResizeObserver(() => {
+      if (Math.abs(window.innerWidth - lastMeasuredW) > 10 || maxShift === 0) {
+        measureHScroll();
+      }
+    });
     ro.observe(hsTrack);
   }
 
