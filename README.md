@@ -7,5 +7,5 @@ Site institucional da **ProAgncy** em HTML, CSS e JavaScript puro, pronto para r
 - `index.html` — Estrutura semântica e seções da landing page
 - `style.css` — Sistema visual, tipografia, botões chanfrados e responsividade
 - `main.js` — Carrossel do Hero, rolamento lateral fixado (`#projetos`), galeria de cases e links diretos de WhatsApp
-- `proagncy-logo.png` — Logotipo oficial
-- `assets/` — Imagens e prints reais dos projetos
+- `proagncy-logo.webp` — Logotipo oficial em WebP com transparência
+- `assets/` — Imagens otimizadas em WebP e prints reais dos projetos

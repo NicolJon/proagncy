@@ -16,7 +16,7 @@
       button: 'Quero meu site',
       href: WHATSAPP_URL,
       external: true,
-      img: 'assets/hero-1.jpg?v=2',
+      img: 'assets/hero-1.webp',
       pos: '70% center'
     },
     {
@@ -25,7 +25,7 @@
       text: 'A primeira impressão define a autoridade percebida antes mesmo da primeira conversa.',
       ghost: 'Ver nosso padrão',
       ghostHref: '#projetos',
-      img: 'assets/hero-2.jpg?v=2',
+      img: 'assets/hero-2.webp',
       pos: 'center 28%'
     },
     {
@@ -34,7 +34,7 @@
       text: 'Seu negócio tem personalidade. Seu site também deveria ter.',
       ghost: 'Explorar projetos',
       ghostHref: '#cases',
-      img: 'assets/hero-3.jpg?v=2',
+      img: 'assets/hero-3.webp',
       pos: 'right center'
     },
     {
@@ -44,7 +44,7 @@
       button: 'Eleve seu nível',
       href: WHATSAPP_URL,
       external: true,
-      img: 'assets/hero-4.jpg?v=2',
+      img: 'assets/hero-4.webp',
       pos: 'center center'
     },
     {
@@ -53,7 +53,7 @@
       text: 'Posicionamento visual claro transforma visitas comuns em decisões de confiança.',
       ghost: 'Conhecer soluções',
       ghostHref: '#solucoes',
-      img: 'assets/hero-5.jpg?v=2',
+      img: 'assets/hero-5.webp',
       pos: 'center 35%'
     },
     {
@@ -63,7 +63,7 @@
       button: 'Vamos conversar',
       href: WHATSAPP_URL,
       external: true,
-      img: 'assets/hero-6.jpg?v=2',
+      img: 'assets/hero-6.webp',
       pos: 'center 30%'
     }
   ];
@@ -72,27 +72,27 @@
     {
       title: 'Credibilidade',
       desc: 'Sólida primeira impressão que transmite confiança imediata.',
-      img: 'assets/ben-01-credibilidade.jpg?v=3'
+      img: 'assets/ben-01-credibilidade.webp'
     },
     {
       title: 'Presença digital',
       desc: 'Uma vitrine ativa e impecável operando 24h pela sua marca.',
-      img: 'assets/ben-02-presenca.jpg?v=3'
+      img: 'assets/ben-02-presenca.webp'
     },
     {
       title: 'Autoridade de marca',
       desc: 'Estética proprietária que separa sua empresa da concorrência.',
-      img: 'assets/ben-03-autoridade.jpg?v=3'
+      img: 'assets/ben-03-autoridade.webp'
     },
     {
       title: 'Valorização do negócio',
       desc: 'Percepção de alto valor alinhada ao padrão real da sua entrega.',
-      img: 'assets/ben-04-valorizacao.jpg?v=3'
+      img: 'assets/ben-04-valorizacao.webp'
     },
     {
       title: 'Novas oportunidades',
       desc: 'Estrutura planejada para converter visitantes em negócios reais.',
-      img: 'assets/ben-05-oportunidades.jpg?v=3'
+      img: 'assets/ben-05-oportunidades.webp'
     }
   ];
 
@@ -102,35 +102,35 @@
       cat: 'DESIGN AUTORAL',
       title: 'Sua empresa não é igual às outras. Por que seu site deveria ser?',
       body: 'Desenvolvimento visual alinhado à personalidade, ao posicionamento e à identidade do seu negócio.',
-      img: 'assets/diff-01-design.jpg?v=2'
+      img: 'assets/diff-01-design.webp'
     },
     {
       short: 'ESTRATÉGIA',
       cat: 'ESTRATÉGIA COMERCIAL',
       title: 'Bonito o suficiente para impressionar. Inteligente o suficiente para vender.',
       body: 'Cada elemento tem uma função. Cada seção tem um propósito.',
-      img: 'assets/diff-02-strategy.jpg?v=2'
+      img: 'assets/diff-02-strategy.webp'
     },
     {
       short: 'EXPERIÊNCIA',
       cat: 'EXPERIÊNCIA DIGITAL',
       title: 'Uma experiência à altura da sua empresa. Em qualquer tela.',
       body: 'Design responsivo, navegação intuitiva e atenção aos detalhes.',
-      img: 'assets/diff-03-experience.jpg?v=2'
+      img: 'assets/diff-03-experience.webp'
     },
     {
       short: 'TECNOLOGIA',
       cat: 'TECNOLOGIA',
       title: 'Qualidade que vai além do que você consegue ver.',
       body: 'Desempenho, estrutura técnica, otimização e boas práticas de desenvolvimento.',
-      img: 'assets/diff-04-tech.jpg?v=2'
+      img: 'assets/diff-04-tech.webp'
     },
     {
       short: 'PROJETOS',
       cat: 'PROJETOS REAIS',
       title: 'Menos promessas. Mais projetos que você pode conhecer.',
       body: 'Conheça na prática o padrão dos nossos projetos.',
-      img: 'assets/diff-05-projects.jpg?v=2'
+      img: 'assets/diff-05-projects.webp'
     }
   ];
 
@@ -140,28 +140,28 @@
       segment: 'Componentes automotivos',
       domain: 'jvlpecas.com.br',
       url: 'https://www.jvlpecas.com.br/',
-      img: 'assets/case-jvlpecas.png'
+      img: 'assets/case-jvlpecas.webp'
     },
     {
       name: 'YouRev',
       segment: 'Projeto digital',
       domain: 'yourev.com.br',
       url: 'https://yourev.com.br/',
-      img: 'assets/case-yourev.png?v=2'
+      img: 'assets/case-yourev.webp'
     },
     {
       name: 'Pro Apex',
       segment: 'Consultoria empresarial',
       domain: 'proapex.blog.br',
       url: 'https://proapex.blog.br/',
-      img: 'assets/case-proapex.png'
+      img: 'assets/case-proapex.webp'
     },
     {
       name: 'Lung Arts',
       segment: 'Identidade e presença digital',
       domain: 'nicoljon.github.io/lung',
       url: 'https://nicoljon.github.io/lung/',
-      img: 'assets/case-lungarts.png'
+      img: 'assets/case-lungarts.webp'
     }
   ];
 
@@ -171,21 +171,21 @@
       title: 'Sites institucionais',
       body: 'Uma apresentação profissional para tudo aquilo que sua empresa construiu.',
       specs: ['Direção de arte sob medida', 'Arquitetura clara de marca', 'Performance e SEO técnico'],
-      img: 'assets/sol-institucional.jpg'
+      img: 'assets/sol-institucional.webp'
     },
     {
       cat: 'ESTRATÉGIA E CONVERSÃO',
       title: 'Landing pages',
       body: 'Páginas desenvolvidas para transformar interesse em oportunidades comerciais.',
       specs: ['Narrativa focada em decisão', 'Carregamento ultrarrápido', 'Pronta para campanhas e escala'],
-      img: 'assets/sol-landing.jpg'
+      img: 'assets/sol-landing.webp'
     },
     {
       cat: 'EVOLUÇÃO E POSICIONAMENTO',
       title: 'Redesign de sites',
       body: 'Sua empresa evoluiu. Está na hora de sua presença digital acompanhar essa evolução.',
       specs: ['Diagnóstico de experiência', 'Elevação estética e tipográfica', 'Migração limpa e moderna'],
-      img: 'assets/sol-redesign.jpg'
+      img: 'assets/sol-redesign.webp'
     }
   ];
 
