@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProAgncy Ads Live — Monitoramento Meta Ads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="/" class="brand-link" id="brandLink" title="Voltar ao painel geral">
+          <img src="/brand/proagncy-logo.webp" alt="ProAgncy" class="brand-logo" onerror="this.style.display='none'" />
+          <span class="brand-divider"></span>
+          <span class="brand-tag" id="brandTag">ADS LIVE</span>
+        </a>
+        <div class="breadcrumb" id="breadcrumb"></div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="live-pill" id="livePill" title="Conexão em tempo real (SSE)">
+          <span class="live-dot"></span>
+          <span class="live-label" id="liveLabel">CONECTANDO...</span>
+          <span class="live-time" id="liveTime"></span>
+        </div>
+
+        <div class="period-switcher" id="periodSwitcher" role="group" aria-label="Período de análise">
+          <button type="button" class="period-btn" data-period="today">Hoje</button>
+          <button type="button" class="period-btn" data-period="yesterday">Ontem</button>
+          <button type="button" class="period-btn active" data-period="last_7d">7d</button>
+          <button type="button" class="period-btn" data-period="last_14d">14d</button>
+          <button type="button" class="period-btn" data-period="last_30d">30d</button>
+          <button type="button" class="period-btn" data-period="this_month">Mês</button>
+        </div>
+
+        <div class="topbar-actions" id="topbarActions"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot">
+    <div class="loading-shell">
+      <div class="spinner"></div>
+      <p>Carregando telemetria das contas Meta Ads...</p>
+    </div>
+  </main>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/charts.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

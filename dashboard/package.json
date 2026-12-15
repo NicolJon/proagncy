@@ -1,0 +1,12 @@
+{
+  "name": "proagncy-meta-ads-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard ao vivo de acompanhamento de contas Meta Ads (Agência + Portal do Cliente)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
